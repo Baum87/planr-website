@@ -14,20 +14,35 @@
 
       <!-- Card A: Demo -->
       <div class="bg-white border border-gray-200 rounded-xl p-8">
-        <h3 class="font-semibold text-lg text-gray-900 mb-2">Bekijk de demo direct</h3>
+        <h3 class="font-semibold text-lg text-gray-900 mb-2">Bekijk de demo</h3>
         <p class="text-sm text-gray-500 mb-6 leading-relaxed">
-          Kijk rond in een voorbeeldomgeving met realistische data. Geen registratie
-          nodig — gewoon zien hoe het werkt.
+          Vraag je inloggegevens op via e-mail. We sturen je toegang tot de demo-omgeving
+          met realistische voorbeelddata — doorgaans binnen één werkdag.
         </p>
-        <a
-          href="https://planning-eissink.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="bg-gray-900 text-white px-6 py-3 rounded-lg text-sm font-medium w-full text-center block hover:bg-gray-700 transition-colors"
-        >
-          Open demo-omgeving
-        </a>
-        <p class="text-xs text-gray-400 mt-3 text-center">Read-only omgeving met voorbeelddata</p>
+        <form id="demo-form">
+          <input
+            id="demo-email"
+            type="email"
+            name="email"
+            required
+            placeholder="naam@bedrijf.nl"
+            class="border border-gray-200 rounded-lg px-4 py-3 text-sm w-full focus:outline-none focus:ring-2 focus:ring-gray-300"
+          />
+          <input
+            id="demo-bedrijf"
+            type="text"
+            name="bedrijf"
+            placeholder="Bedrijfsnaam (optioneel)"
+            class="border border-gray-200 rounded-lg px-4 py-3 text-sm w-full mt-3 focus:outline-none focus:ring-2 focus:ring-gray-300"
+          />
+          <button
+            type="submit"
+            class="bg-gray-900 text-white px-6 py-3 rounded-lg text-sm font-medium w-full mt-3 hover:bg-gray-700 transition-colors"
+          >
+            Inloggegevens aanvragen
+          </button>
+        </form>
+        <p class="text-xs text-gray-400 mt-3 text-center">Opent je e-mailprogramma met een vooringevulde aanvraag</p>
       </div>
 
       <!-- Card B: Maand proberen -->
@@ -37,8 +52,9 @@
           Vul je e-mailadres in en we zetten een eigen omgeving voor je klaar. Je ontvangt
           één mail met toegang. Daarna hoor je alleen iets van ons als jij dat wil.
         </p>
-        <form action="https://formspree.io/f/JOUW_FORM_ID" method="POST">
+        <form id="proef-form">
           <input
+            id="proef-email"
             type="email"
             name="email"
             required
@@ -46,6 +62,7 @@
             class="border border-gray-200 rounded-lg px-4 py-3 text-sm w-full focus:outline-none focus:ring-2 focus:ring-gray-300"
           />
           <input
+            id="proef-bedrijf"
             type="text"
             name="bedrijf"
             placeholder="Bedrijfsnaam (optioneel)"
@@ -59,11 +76,51 @@
           </button>
         </form>
         <p class="text-xs text-gray-400 mt-4 leading-relaxed">
-          We vragen alleen je e-mailadres om misbruik te voorkomen. Je data wordt tijdelijk
-          opgeslagen en na de proefperiode verwijderd. Geen nieuwsbrief, geen verkoopgesprek.
+          Opent je e-mailprogramma met een vooringevulde aanvraag naar hello@byggr.nl.
+          Geen nieuwsbrief, geen verkoopgesprek.
         </p>
       </div>
 
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById('demo-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = (document.getElementById('demo-email') as HTMLInputElement).value;
+    const bedrijf = (document.getElementById('demo-bedrijf') as HTMLInputElement).value;
+    const body = [
+      'Hallo,',
+      '',
+      'Ik wil graag de demo van Planr bekijken.',
+      '',
+      `E-mail: ${email}`,
+      bedrijf ? `Bedrijf: ${bedrijf}` : '',
+      '',
+      'Graag ontvang ik de inloggegevens voor de demo-omgeving.',
+    ].filter((line, i, arr) => !(line === '' && arr[i - 1] === '')).join('\n');
+
+    window.location.href = `mailto:hello@byggr.nl?subject=${encodeURIComponent('Demo aanvraag Planr')}&body=${encodeURIComponent(body)}`;
+  });
+
+  const proefForm = document.getElementById('proef-form') as HTMLFormElement;
+  proefForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = (document.getElementById('proef-email') as HTMLInputElement).value;
+    const bedrijf = (document.getElementById('proef-bedrijf') as HTMLInputElement).value;
+    const body = [
+      'Hallo,',
+      '',
+      'Ik wil Planr een maand uitproberen met eigen data.',
+      '',
+      `E-mail: ${email}`,
+      bedrijf ? `Bedrijf: ${bedrijf}` : '',
+      '',
+      'Graag ontvang ik toegang tot een eigen omgeving.',
+    ].filter((line, i, arr) => !(line === '' && arr[i - 1] === '')).join('\n');
+
+    window.location.href = `mailto:hello@byggr.nl?subject=${encodeURIComponent('Proefperiode aanvraag Planr')}&body=${encodeURIComponent(body)}`;
+  });
+</script>
