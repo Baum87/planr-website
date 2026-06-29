@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Carousel from '../components/Carousel.astro';
+import Features from '../components/Features.astro';
+import HoeHetWerkt from '../components/HoeHetWerkt.astro';
+import Probeer from '../components/Probeer.astro';
+import Prijs from '../components/Prijs.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Planr — personeelsplanning voor de bouw | Byggr"
+  description="Planr geeft aannemers en afbouwbedrijven direct overzicht over hun monteurs, projecten en werkdagen. Eenvoudig alternatief voor Excel. Probeer een maand gratis."
+>
+  <Nav />
+  <main>
+    <Hero />
+    <Carousel />
+    <Features />
+    <HoeHetWerkt />
+    <Probeer />
+    <Prijs />
+    <Faq />
+  </main>
+  <Footer />
+</Base>

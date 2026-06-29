@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  --color-planr-gray-900: #111827;
+  --color-planr-gray-700: #374151;
+  --color-planr-gray-500: #6b7280;
+  --color-planr-gray-400: #9ca3af;
+  --color-planr-gray-200: #e5e7eb;
+  --color-planr-gray-100: #f3f4f6;
+  --color-planr-gray-50:  #f9fafb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #111827;
+  background: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+}

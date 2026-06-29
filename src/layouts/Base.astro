@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Planr — personeelsplanning voor de bouw | Byggr',
+  description = 'Planr geeft aannemers en afbouwbedrijven direct overzicht over hun monteurs, projecten en werkdagen. Eenvoudig alternatief voor Excel. Probeer een maand gratis.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="personeelsplanning bouw, monteurs inplannen, planningsapp afbouwbedrijf, vervanger Excel planning, personeelsplanning aannemer, werkrooster bouw, mandagen bijhouden" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://planr.byggr.nl" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://planr.byggr.nl" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Planr",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Personeelsplanningsapp voor aannemers en afbouwbedrijven. Altijd overzicht over monteurs, projecten en werkdagen. Eenvoudig alternatief voor Excel.",
+        "offers": {
+          "@type": "Offer",
+          "price": "150",
+          "priceCurrency": "EUR",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "billingDuration": "P1M"
+          }
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Byggr"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

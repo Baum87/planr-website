@@ -1,0 +1,126 @@
+---
+---
+
+<section id="faq" class="bg-gray-50 py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-semibold text-gray-900 text-center">
+      Veelgestelde vragen
+    </h2>
+
+    <div id="faq-list" class="mt-12 max-w-2xl mx-auto divide-y divide-gray-200">
+
+      <div class="faq-item">
+        <button class="w-full flex justify-between items-center py-5 text-left font-medium text-gray-900">
+          <span>Wat is Planr?</span>
+          <span class="faq-icon text-gray-400 text-xl leading-none ml-4 shrink-0">+</span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Planr is een personeelsplanningsapp speciaal gebouwd voor aannemers en
+            afbouwbedrijven. Je plant monteurs in op projecten via een interactief
+            weekoverzicht — eenvoudiger dan Excel, zonder de complexiteit van grote
+            planningssoftware.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="w-full flex justify-between items-center py-5 text-left font-medium text-gray-900">
+          <span>Voor welke bedrijven is Planr geschikt?</span>
+          <span class="faq-icon text-gray-400 text-xl leading-none ml-4 shrink-0">+</span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Planr is geschikt voor bouwbedrijven, afbouwbedrijven en aannemers met 10 tot
+            50 medewerkers verdeeld over meerdere projecten tegelijk. Denk aan systeemplafond,
+            wand en afwerking, maar ook algemene aannemers en installatiebedrijven.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="w-full flex justify-between items-center py-5 text-left font-medium text-gray-900">
+          <span>Wat kost Planr?</span>
+          <span class="faq-icon text-gray-400 text-xl leading-none ml-4 shrink-0">+</span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Planr kost €150 per maand, inclusief alle functies en onbeperkt gebruikers.
+            De eerste drie maanden zijn gratis — geen creditcard nodig om te starten.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="w-full flex justify-between items-center py-5 text-left font-medium text-gray-900">
+          <span>Wat is het verschil met Excel?</span>
+          <span class="faq-icon text-gray-400 text-xl leading-none ml-4 shrink-0">+</span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Excel is flexibel maar foutgevoelig. Planr is gebouwd voor dit specifieke
+            gebruik: monteurs inplannen op projecten, per dag, met overzicht voor iedereen.
+            Geen formules, geen gedeelde bestanden, geen versieconflicten.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="w-full flex justify-between items-center py-5 text-left font-medium text-gray-900">
+          <span>Kan ik Planr eerst uitproberen?</span>
+          <span class="faq-icon text-gray-400 text-xl leading-none ml-4 shrink-0">+</span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Ja. Je kunt direct de demo-omgeving bekijken zonder registratie. Wil je een
+            maand met eigen data proberen? Vul dan je e-mailadres in — je ontvangt één
+            mail met toegang en verder hoor je alleen iets van ons als jij dat wil.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="w-full flex justify-between items-center py-5 text-left font-medium text-gray-900">
+          <span>Hoe snel kan ik aan de slag?</span>
+          <span class="faq-icon text-gray-400 text-xl leading-none ml-4 shrink-0">+</span>
+        </button>
+        <div class="faq-answer hidden pb-5">
+          <p class="text-sm text-gray-500 leading-relaxed">
+            Planr is direct inzetbaar. Na het aanmaken van je omgeving voeg je monteurs
+            en projecten toe — eenmalig werk van ongeveer een uur. Daarna kun je meteen
+            beginnen met plannen.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll('#faq-list .faq-item');
+
+  items.forEach((item) => {
+    const btn = item.querySelector('button') as HTMLButtonElement;
+    const answer = item.querySelector('.faq-answer') as HTMLElement;
+    const icon = item.querySelector('.faq-icon') as HTMLElement;
+
+    btn.addEventListener('click', () => {
+      const isOpen = !answer.classList.contains('hidden');
+
+      // Sluit alle items
+      items.forEach((other) => {
+        const otherAnswer = other.querySelector('.faq-answer') as HTMLElement;
+        const otherIcon = other.querySelector('.faq-icon') as HTMLElement;
+        otherAnswer.classList.add('hidden');
+        otherIcon.textContent = '+';
+      });
+
+      // Toggle huidig item
+      if (!isOpen) {
+        answer.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    });
+  });
+</script>
